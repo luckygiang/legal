@@ -1,0 +1,201 @@
+/* Shared styles for Pino Media Limited legal documents.
+   Print-friendly, dark-mode aware, no external dependencies. */
+
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --border: #e5e5e5;
+  --accent: #1877f2;
+  --panel: #f7f7f9;
+  --code-bg: #f0f0f2;
+  --max-width: 780px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1116;
+    --fg: #e6e6ea;
+    --muted: #9a9aa4;
+    --border: #262832;
+    --accent: #4c8dff;
+    --panel: #1a1c24;
+    --code-bg: #22252e;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 32px 24px 96px;
+}
+
+header.site {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+}
+
+header.site .brand {
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+header.site h1 {
+  font-size: 28px;
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+header.site .meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+nav.docnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 32px;
+  font-size: 14px;
+}
+
+nav.docnav a {
+  color: var(--accent);
+  text-decoration: none;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: background 0.15s;
+}
+
+nav.docnav a:hover { background: var(--panel); }
+nav.docnav a.current {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 32px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 20px 0 8px;
+}
+
+p, li { margin: 8px 0; }
+
+ul, ol { padding-left: 24px; }
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+code, pre {
+  font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, Menlo, monospace;
+  font-size: 13.5px;
+}
+
+code { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; }
+
+pre {
+  background: var(--code-bg);
+  padding: 12px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 20px 0;
+}
+
+.panel.warn {
+  border-left: 3px solid #f5a524;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  header.site h1 { font-size: 22px; }
+}
+
+.grid .card {
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.grid .card h3 { margin-top: 0; }
+
+.lang-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  font-size: 12px;
+}
+
+.lang-toggle button {
+  border: none;
+  background: transparent;
+  color: var(--fg);
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.lang-toggle button.active {
+  background: var(--accent);
+  color: white;
+}
+
+section.lang { display: none; }
+section.lang.active { display: block; }
+
+footer.site {
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
